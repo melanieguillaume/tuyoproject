@@ -888,3 +888,17 @@ section h1 + p, section h2 + p, section h3 + p {
 @media (prefers-reduced-motion: reduce) {
   *, .dot, .shape, .card, .hero-blob { animation: none !important; transition: none !important; }
 }
+
+/* ── Titres qui défilent : la zone prend la hauteur du titre le plus long,
+     pour ne plus couper les versions françaises (plus longues) ── */
+.rotator {
+  display: grid !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.rotator .slide {
+  position: relative !important;
+  inset: auto !important;
+  grid-area: 1 / 1;
+  text-wrap: balance;
+}
