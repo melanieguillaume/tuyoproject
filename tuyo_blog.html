@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blog — Tuyo Project</title>
+<meta name="description" content="Réflexions sur le marketing éthique, le design web et l'identité de marque. Par Mélanie Guillaume, Tuyo Project.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tuyo_style.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:#fff;color:#2c2440;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+:root{--nav:#46217d;--purple:#5c2d93;--pink:#e5208a;--yellow:#f9c440;--teal:#18b3a6;--muted:#6e6390;--border:#ece7f2;--pale:#fbeef5}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.nav{background:var(--nav);padding:20px 56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo-wrap{position:relative;display:inline-block;line-height:1}
+.logo-text{font:800 28px/1 "Poppins",sans-serif;letter-spacing:1px;color:#fff;display:block}
+.dot{position:absolute;border-radius:50%}
+.dot-y{width:7px;height:7px;background:var(--yellow);top:-9px;right:-4px;animation:float 4s ease-in-out infinite}
+.dot-p{width:4px;height:4px;background:var(--pink);top:-3px;right:-11px;animation:float 4s ease-in-out .7s infinite}
+.dot-t{width:3px;height:3px;background:var(--teal);top:-14px;right:-11px;animation:float 4s ease-in-out 1.4s infinite}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font:600 14px "Poppins",sans-serif;color:rgba(255,255,255,.82);transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:var(--yellow)}
+.nav-cta{background:var(--yellow);color:var(--nav)!important;padding:10px 26px;border-radius:24px;font:700 14px "Poppins",sans-serif!important}
+footer{background:linear-gradient(172deg,#46217d,#5c2d93);padding:40px 56px;display:flex;align-items:center;justify-content:space-between}
+.flinks{display:flex;gap:26px;font:500 13px "DM Sans",sans-serif;color:rgba(255,255,255,.76)}
+.flinks a{color:rgba(255,255,255,.76);text-decoration:none}
+.flinks a:hover{color:#fff}
+.fcopy{font:400 12px "DM Sans",sans-serif;color:rgba(255,255,255,.42)}
+.inner{max-width:1180px;margin:0 auto}
+@media(max-width:900px){.nav{padding:18px 24px}footer{flex-direction:column;gap:20px;text-align:center;padding:32px 24px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="tuyo_home.html">
+    <div class="logo-wrap">
+      <span class="logo-text">TUYO</span>
+      <span class="dot dot-y"></span><span class="dot dot-p"></span><span class="dot dot-t"></span>
+    </div>
+  </a>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links">
+    <a href="tuyo_services.html">Services</a>
+    <a href="tuyo_about.html"><span class="en">About</span><span class="fr" style="display:none">À propos</span></a>
+    <a href="tuyo_commitment.html"><span class="en">Our Commitment</span><span class="fr" style="display:none">Notre engagement</span></a>
+    <a href="tuyo_contact.html" class="nav-cta">Contact</a>
+    <button id="lang-btn" class="lang-btn" onclick="switchLang()">FR</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section style="background:linear-gradient(165deg,#5c2d93 0%,#7d3cad 100%);padding:72px 56px 80px;position:relative;overflow:hidden">
+  <div class="inner" style="position:relative;z-index:2">
+    <p style="font:700 12px 'Poppins',sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin:0 0 18px">
+      <span class="en">Blog</span><span class="fr" style="display:none">Blog</span>
+    </p>
+    <h1 style="font:800 48px/1.2 'Poppins',sans-serif;color:#fff;margin:0 0 20px;max-width:640px">
+      <span class="en">Thoughts on marketing,<br><span style="color:var(--yellow)">design & ethics.</span></span>
+      <span class="fr" style="display:none">Réflexions sur le marketing,<br><span style="color:var(--yellow)">le design & l'éthique.</span></span>
+    </h1>
+    <p style="font:400 17px/1.7 'DM Sans',sans-serif;color:rgba(255,255,255,.82);max-width:520px">
+      <span class="en">I write about what I believe — honestly, and without the usual marketing bullshit.</span>
+      <span class="fr" style="display:none">J'écris sur ce en quoi je crois — honnêtement, sans le bullshit habituel du marketing.</span>
+    </p>
+  </div>
+</section>
+
+<!-- BLOG CARDS -->
+<section class="section--white">
+  <div class="inner">
+    <div class="grid-3" style="gap:28px">
+
+      <!-- Article 1 -->
+      <a href="tuyo_blog_marketing.html" style="display:block;background:#fff;border:1.5px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 44px -18px rgba(92,45,147,.22)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="background:linear-gradient(135deg,#5c2d93,#7d3cad);height:140px;display:flex;align-items:center;justify-content:center">
+          <span style="font:800 56px 'Poppins',sans-serif;color:rgba(255,255,255,.15)">01</span>
+        </div>
+        <div style="padding:32px">
+          <p style="font:600 11px 'Poppins',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+            <span class="en">Our Values · Feb 2023</span><span class="fr" style="display:none">Nos valeurs · Fév 2023</span>
+          </p>
+          <h2 style="font:700 20px/1.3 'Poppins',sans-serif;color:#46217d;margin:0 0 14px">
+            <span class="en">Why I hate marketing — and why I promise not to inflict it on you</span>
+            <span class="fr" style="display:none">Pourquoi je déteste le marketing — et pourquoi je m'engage à ne pas vous l'infliger</span>
+          </h2>
+          <p style="font:400 14px/1.65 'DM Sans',sans-serif;color:var(--muted);margin:0 0 22px">
+            <span class="en">Marketing became a machine ready to crush people. I wanted to build something different — honest, human, without the bullshit.</span>
+            <span class="fr" style="display:none">Le marketing est devenu une machine à écraser les gens. Je voulais construire quelque chose de différent — honnête, humain, sans le bullshit.</span>
+          </p>
+          <span style="font:600 13px 'Poppins',sans-serif;color:var(--pink)">
+            <span class="en">Read →</span><span class="fr" style="display:none">Lire →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 2 -->
+      <a href="tuyo_blog_partners.html" style="display:block;background:#fff;border:1.5px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 44px -18px rgba(92,45,147,.22)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="background:linear-gradient(135deg,#e5208a,#c4176f);height:140px;display:flex;align-items:center;justify-content:center">
+          <span style="font:800 56px 'Poppins',sans-serif;color:rgba(255,255,255,.15)">02</span>
+        </div>
+        <div style="padding:32px">
+          <p style="font:600 11px 'Poppins',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+            <span class="en">Our Values · Feb 2023</span><span class="fr" style="display:none">Nos valeurs · Fév 2023</span>
+          </p>
+          <h2 style="font:700 20px/1.3 'Poppins',sans-serif;color:#46217d;margin:0 0 14px">
+            <span class="en">4 reasons why it might be nice to work together</span>
+            <span class="fr" style="display:none">4 raisons pour lesquelles ça me plairait (peut-être) de travailler avec vous</span>
+          </h2>
+          <p style="font:400 14px/1.65 'DM Sans',sans-serif;color:var(--muted);margin:0 0 22px">
+            <span class="en">I choose partners based on shared values — not budget size. Here's what matters to me.</span>
+            <span class="fr" style="display:none">Je choisis mes partenaires selon les valeurs, pas le budget. Voici ce qui compte vraiment pour moi.</span>
+          </p>
+          <span style="font:600 13px 'Poppins',sans-serif;color:var(--pink)">
+            <span class="en">Read →</span><span class="fr" style="display:none">Lire →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 3 -->
+      <a href="tuyo_blog_seo.html" style="display:block;background:#fff;border:1.5px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 20px 44px -18px rgba(92,45,147,.22)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="background:linear-gradient(135deg,#18b3a6,#0e8a7e);height:140px;display:flex;align-items:center;justify-content:center">
+          <span style="font:800 56px 'Poppins',sans-serif;color:rgba(255,255,255,.15)">03</span>
+        </div>
+        <div style="padding:32px">
+          <p style="font:600 11px 'Poppins',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 12px">
+            SEO · <span class="en">Feb 2023</span><span class="fr" style="display:none">Fév 2023</span>
+          </p>
+          <h2 style="font:700 20px/1.3 'Poppins',sans-serif;color:#46217d;margin:0 0 14px">
+            <span class="en">Why SEO matters for your organization</span>
+            <span class="fr" style="display:none">Pourquoi le SEO est important pour votre organisation</span>
+          </h2>
+          <p style="font:400 14px/1.65 'DM Sans',sans-serif;color:var(--muted);margin:0 0 22px">
+            <span class="en">More visibility, more credibility, more impact — without a massive budget. Here's how SEO can help.</span>
+            <span class="fr" style="display:none">Plus de visibilité, plus de crédibilité, plus d'impact — sans budget massif. Voici comment le SEO peut aider.</span>
+          </p>
+          <span style="font:600 13px 'Poppins',sans-serif;color:var(--pink)">
+            <span class="en">Read →</span><span class="fr" style="display:none">Lire →</span>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="tuyo_home.html"><div class="logo-wrap"><span class="logo-text" style="font-size:22px">TUYO</span><span class="dot dot-y" style="width:5px;height:5px;top:-7px;right:-3px"></span><span class="dot dot-p" style="width:3px;height:3px;top:-2px;right:-9px"></span></div></a>
+  <nav class="flinks">
+    <a href="tuyo_home.html"><span class="en">Home</span><span class="fr" style="display:none">Accueil</span></a>
+    <a href="tuyo_services.html">Services</a>
+    <a href="tuyo_about.html"><span class="en">About</span><span class="fr" style="display:none">À propos</span></a>    <a href="tuyo_contact.html">Contact</a>
+  </nav>
+  <span class="fcopy">© 2026 Tuyo Project</span>
+</footer>
+
+<script>
+const LANG_KEY = 'tuyo_lang';
+function detectLang() {
+  var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  return nav.indexOf('fr') === 0 ? 'fr' : 'en';
+}
+
+function applyLang(lang) {
+  document.querySelectorAll('.en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+  document.querySelectorAll('.fr').forEach(el => el.style.display = lang === 'fr' ? '' : 'none');
+  const btn = document.getElementById('lang-btn');
+  if (btn) btn.textContent = lang === 'en' ? 'FR' : 'EN';
+}
+function switchLang() {
+  const current = localStorage.getItem(LANG_KEY) || detectLang();
+  const next = current === 'en' ? 'fr' : 'en';
+  localStorage.setItem(LANG_KEY, next);
+  applyLang(next);
+}
+(function() {
+  let saved = localStorage.getItem(LANG_KEY);
+  if (!saved) {
+    saved = detectLang();
+    localStorage.setItem(LANG_KEY, saved);
+  }
+  if (saved === 'fr') applyLang('fr');
+})();
+</script>
+<script>
+// Mobile hamburger nav
+function toggleNav() {
+  var nav = document.querySelector('.nav-links');
+  var btn = document.querySelector('.nav-toggle');
+  if (!nav || !btn) return;
+  var isOpen = nav.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+document.querySelectorAll('.nav-links a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    var nav = document.querySelector('.nav-links');
+    var btn = document.querySelector('.nav-toggle');
+    if (nav) nav.classList.remove('open');
+    if (btn) btn.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
